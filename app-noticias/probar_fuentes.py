@@ -22,7 +22,7 @@ from protego import Protego
 
 AGENTE = "LectorNoticiasPersonal/0.1"
 ESPERA = 20
-MAX_FEEDS_POR_PAGINA = 8
+MAX_FEEDS_POR_PAGINA = 25
 MONTEVIDEO = timezone(timedelta(hours=-3))
 
 
@@ -104,7 +104,7 @@ def buscar_feeds(html, base):
     declarados = [l.get("href") for l in sopa.find_all("link")
                   if re.search(r"rss|atom", l.get("type") or "", re.I)]
     links = [a["href"] for a in sopa.find_all("a", href=True)
-             if re.search(r"rss|feed|\.xml|atom", a["href"], re.I)]
+             if re.search(r"rss|feed|xml|atom", a["href"], re.I)]
     sitio = (urlsplit(base).hostname or "").removeprefix("www.")
     vistos = []
     for href in declarados + links:
