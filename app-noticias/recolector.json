@@ -1,0 +1,39 @@
+{
+ "feeds": [
+  ["la diaria", "https://ladiaria.com.uy/feeds/articulos/"],
+  ["Montevideo Portal", "https://www.montevideo.com.uy/anxml.aspx?58"],
+  ["Montevideo Portal", "https://www.montevideo.com.uy/anxml.aspx?59"],
+  ["Montevideo Portal", "https://www.montevideo.com.uy/anxml.aspx?1727"],
+  ["Subrayado", "https://www.subrayado.com.uy/rss/pages/economia.xml"],
+  ["Subrayado", "https://www.subrayado.com.uy/rss/pages/politica.xml"],
+  ["Subrayado", "https://www.subrayado.com.uy/rss/pages/nacional.xml"],
+  ["Subrayado", "https://www.subrayado.com.uy/rss/pages/deportes.xml"],
+  ["MercoPress", "https://en.mercopress.com/rss/uruguay"],
+  ["Bloomberg Línea", "https://www.bloomberglinea.com/arc/outboundfeeds/rss/?outputType=xml"],
+  ["Wall Street Journal", "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain"],
+  ["Fortune", "https://fortune.com/feed/"],
+  ["Reserva Federal", "https://www.federalreserve.gov/feeds/press_all.xml"],
+  ["BBC", "https://feeds.bbci.co.uk/news/world/rss.xml"],
+  ["BBC", "https://feeds.bbci.co.uk/news/business/rss.xml"],
+  ["BBC Mundo", "https://feeds.bbci.co.uk/mundo/rss.xml"],
+  ["New York Times", "https://rss.nytimes.com/services/xml/rss/nyt/World.xml"],
+  ["New York Times", "https://rss.nytimes.com/services/xml/rss/nyt/Business.xml"],
+  ["El País España", "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada"],
+  ["DW", "https://rss.dw.com/xml/rss-sp-all"],
+  ["Euronews", "https://es.euronews.com/rss"],
+  ["Al Jazeera", "https://www.aljazeera.com/xml/rss/all.xml"],
+  ["La Nación", "https://www.lanacion.com.ar/arc/outboundfeeds/rss/?outputType=xml"],
+  ["TechCrunch", "https://techcrunch.com/category/artificial-intelligence/feed/"],
+  ["OpenAI", "https://openai.com/news/rss.xml"],
+  ["Google", "https://blog.google/technology/ai/rss/"],
+  ["CoinDesk", "https://www.coindesk.com/arc/outboundfeeds/rss/"]
+ ],
+ "portadas": [
+  ["InfoNegocios", "https://infonegocios.biz"],
+  ["Ámbito", "https://www.ambito.com/uruguay"],
+  ["Forbes Uruguay", "https://www.forbesuruguay.com"],
+  ["Anthropic", "https://www.anthropic.com/news"],
+  ["Maroñas", "https://www.maronas.com.uy/noticias"]
+ ],
+ "excluir": ["/infopublicidad/", "/infomiami/", "/infonegocios-en-", "/infonegocios-barcelona/", "/opinion/", "/opinion-", "/humor/", "/horoscopo", "opinion|"]
+}
