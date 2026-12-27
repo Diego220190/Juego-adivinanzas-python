@@ -3,7 +3,7 @@
 <title>Al día</title>
 <meta name="claude:search" content="App de noticias personal para el celular. Se recorren 20 noticias con resumen y link al medio, y se vota más así o menos así. El scroll recorre un día en Montevideo: del amanecer en la rambla a la noche, con colores que cambian y un sol que marca el avance. Lector de noticias, feed, resumen diario.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:light dark;--ink:light-dark(#201a3a,#f7efe6);--mut:light-dark(#45405c,#cfc6c4);--sun:#ff5a36;
 --a:light-dark(#ffdcc7,#3a2226);--b:light-dark(#ffd95a,#3d3312);--c:light-dark(#a5def2,#14343f);--d:light-dark(#ff9b70,#4b2318);--e:light-dark(#1d2454,#101533);--out:light-dark(#201a3a,#07091a)}
@@ -15,7 +15,7 @@ body{margin:0;background:var(--out);color:var(--ink);font:400 16px/1.48 'Instrum
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}a{color:inherit}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:8px}
 [hidden]{display:none!important}
-h1,h2,h3,p{margin:0}h1,h2,h3,.disc{font-family:Gloock,Georgia,serif;font-weight:400}
+h1,h2,h3,p{margin:0}h1,h2,h3,.disc{font-family:'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;font-weight:700;letter-spacing:-.02em}
 .m0{--bg:var(--a)}.m1{--bg:var(--b)}.m2{--bg:var(--c)}.m3{--bg:var(--d)}.m4{--bg:var(--e);--ink:#f7efe6;--mut:#c9c6de}
 .m5{--bg:light-dark(#b9e3b4,#1d3a26)}.m6{--bg:light-dark(#17130c,#0f0c07);--ink:#fff3cf;--mut:#d9cda9}.m7{--bg:light-dark(#d9cdf5,#2f2650)}
 .m0,.m1,.m2,.m3,.m4,.m5,.m6,.m7{--card:light-dark(color-mix(in srgb,var(--bg) 32%,#fff),color-mix(in srgb,var(--bg) 88%,#fff))}
@@ -33,9 +33,9 @@ header div{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:6
 
 .sky{display:block;width:100%;height:auto;margin-top:-1px}
 .sea{background:#17586e;color:#fff;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px;padding:10px 22px 26px}
-.sea b{display:block;font:400 25px/1.1 Gloock,Georgia,serif}
+.sea b{display:block;font:700 25px/1.1 'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;letter-spacing:-.02em}
 .sea a{display:inline-block;font-size:13px;font-weight:600;padding:5px 0 7px;text-underline-offset:3px}
-.sea i{font:600 20px 'Instrument Sans',sans-serif;margin-right:1px}
+.sea i{font-style:normal}
 .sea span{font-size:13px;line-height:1.25;display:block;margin-top:3px;color:#e3f3f5}
 
 .mom{padding:30px 14px 34px}
@@ -60,7 +60,7 @@ article h2 a{text-decoration:none}
 article p{color:var(--mut);margin-top:10px;max-width:46ch}
 .disc{float:right;shape-outside:circle(50%);width:108px;height:108px;border-radius:50%;background:var(--sun);color:#201a3a;display:grid;place-content:center;text-align:center;font-size:30px;line-height:1;margin:0 -4px 6px 12px}
 
-.disc small{font:600 13px/1.15 'Instrument Sans',sans-serif;display:block;margin-top:3px}
+.disc small{letter-spacing:0;font:600 13px/1.15 'Instrument Sans',sans-serif;display:block;margin-top:3px}
 .m3 .disc{background:#ffe071}.m4 .disc{background:#f4ecd2}.m6 .disc{background:#ffcf1a}
 .src{font-size:14px;color:var(--mut);margin-top:10px}
 .src a{color:var(--ink);font-weight:600;text-underline-offset:3px;padding:6px 0;display:inline-block}
@@ -71,7 +71,7 @@ article p{color:var(--mut);margin-top:10px;max-width:46ch}
 
 .tar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:10px;margin:20px 0 6px;border-bottom:2px solid currentColor}
 .tar div{text-align:center;font-weight:600;font-size:15px}
-.tar b{display:block;font:400 26px/1.2 Gloock,Georgia,serif}
+.tar b{display:block;font:700 26px/1.2 'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;letter-spacing:-.02em}
 .tar i{display:flex;align-items:end;justify-content:center;background:#17586e;color:#fff;font-style:normal;padding-bottom:8px;border-radius:50% 50% 0 0/26px 26px 0 0;margin-top:4px}
 .off{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:15px}
 .off button,.lnk{font-weight:600;min-height:44px;text-decoration:underline;text-underline-offset:3px}
