@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Al día</title>
+<meta name="claude:search" content="Maqueta de una app de noticias personal para el celular. Se recorren 20 noticias con resumen y link al medio, se marca me gusta o no me interesa, y una pista ovalada muestra cuánto falta para terminar. Diseño blanco, verde y tinta, con titulares grandes. Lector de noticias, feed, resumen diario.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f120e);--fg:light-dark(#0b0f0a,#eef0ea);--dim:light-dark(#62675d,#a0a69a);--soft:light-dark(#f4f4ef,#1a1e18);--line:light-dark(#e2e4dc,#2a2f27);--green:light-dark(#3a7a54,#74c08f);--field:light-dark(#3a7a54,#24553a);--ink:light-dark(#0b0f0a,#242b21);--out:light-dark(#e9eae3,#080a07)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--out);color:var(--fg);font:400 16px/1.45 'Inter Tight','Helvetica Neue',Arial,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.app{max-width:520px;margin:auto;background:var(--bg);min-height:100vh;padding-bottom:84px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px;border-radius:6px}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}h1,h2,h3,.big{word-spacing:.09em}
+
+header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;justify-content:space-between;padding:10px 20px;min-height:60px}
+h1{font-weight:900;font-size:30px;letter-spacing:-.055em;line-height:1}
+header>div{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;font-variant-numeric:tabular-nums}
+.track{overflow:visible;fill:none;stroke-linecap:round}
+.track .a{stroke:var(--line)}.track .b{stroke:var(--green);stroke-dasharray:1;transition:stroke-dashoffset .5s}
+
+.nums{display:flex;gap:26px;overflow-x:auto;padding:6px 20px 18px;scrollbar-width:none}
+.nums::-webkit-scrollbar{display:none}
+.nums div{flex:none}
+.nums b{display:block;font-weight:800;font-size:21px;letter-spacing:-.035em;line-height:1.15;font-variant-numeric:tabular-nums}
+.nums span{font-size:13px;color:var(--dim)}
+
+article{padding:26px 20px 14px;border-top:1px solid var(--line);position:relative}
+.tema{font-size:14px;font-weight:600;color:var(--green)}
+article h2{font-weight:800;font-size:25px;line-height:1.08;letter-spacing:-.035em;margin:7px 0 9px;text-wrap:balance}
+article h2 a{text-decoration:none}
+article p{color:var(--dim);max-width:44ch}
+.big{font-weight:900;letter-spacing:-.06em;line-height:.95;font-size:clamp(44px,14vw,66px);margin-top:10px;white-space:nowrap;color:var(--fg)}
+.pie{display:flex;align-items:center;gap:4px;margin-top:10px}
+.src{flex:1;font-size:14px;color:var(--dim);line-height:1.35}
+.src a{color:var(--fg);font-weight:600;text-decoration:none;display:inline-block;padding:4px 0}
+.v{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;flex:none}
+.v svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.v[aria-pressed=true]{color:var(--green)}.v[aria-pressed=true] path{fill:currentColor}
+
+.lead,.ink,.cap{border-top:0;color:#fff;--fg:#fff;--dim:rgba(255,255,255,.86);--green:#fff}
+.lead{background:var(--field);padding-top:22px;overflow:hidden}
+.lead .big{font-size:clamp(96px,31vw,158px);margin:26px 0 30px -4px;letter-spacing:-.075em}
+.lead h2{font-size:33px;line-height:1.02;letter-spacing:-.045em}
+.lead>*{position:relative}
+.lead .ov{position:absolute;right:-150px;top:-46px;width:560px;height:330px;stroke:#fff;opacity:.2;fill:none}
+.ink{background:var(--ink)}
+.ink h2{font-size:29px}
+.ink+article,.lead+article,.cap+article{border-top:0}
+.cap{background:#0b0b0b;padding-left:74px;overflow:hidden}
+.cap::before{content:"";position:absolute;inset:0 auto 0 0;width:52px;background:repeating-linear-gradient(90deg,#ffd100 0 13px,#0b0b0b 13px 26px)}
+.cap .tema{color:#ffd100}.cap{--green:#ffd100}
+.ink .v[aria-pressed=true]{color:#8fd6a8}
+
+.bars{display:grid;gap:7px;margin:16px 0 14px}
+.bars div{display:flex;align-items:center;gap:10px}
+.bars i{display:flex;align-items:center;height:42px;background:var(--field);color:#fff;font-style:normal;font-weight:800;font-size:17px;letter-spacing:-.02em;padding-left:12px;border-radius:0 21px 21px 0;margin-left:-20px;padding-left:20px}
+.bars b{font-weight:900;font-size:23px;letter-spacing:-.045em}
+
+.off{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-top:1px solid var(--line);color:var(--dim);font-size:15px}
+.off button,.lnk{font-weight:600;color:var(--green);min-height:44px;padding:0 4px;text-decoration:underline;text-underline-offset:3px}
+
+.mar{background:var(--soft);padding:24px 20px}
+.mar h2{font-weight:900;font-size:27px;letter-spacing:-.045em;line-height:1.05}
+.mar p{color:var(--dim);margin-top:8px}
+.mar a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--green)}
+
+.fin{text-align:center;padding:52px 20px 44px;border-top:1px solid var(--line)}
+.fin .track{width:210px;height:128px}
+.fin h2{font-weight:900;font-size:42px;letter-spacing:-.06em;line-height:1;margin:26px 0 8px}
+.fin p{color:var(--dim);max-width:34ch;margin:auto}
+.cta{margin-top:22px;background:var(--fg);color:var(--bg);font-weight:600;border-radius:26px;min-height:52px;padding:0 28px}
+
+.top{padding:20px 20px 24px}
+.top h2{font-weight:900;font-size:46px;letter-spacing:-.06em;line-height:.95}
+.top p{color:var(--dim);margin-top:10px;max-width:42ch}
+.pen{background:#0b0b0b;color:#fff;padding-top:96px;background-image:repeating-linear-gradient(90deg,#ffd100 0 32px,#0b0b0b 32px 64px);background-size:100% 72px;background-repeat:no-repeat}
+.pen p{color:rgba(255,255,255,.8)}
+.g{padding:0 20px}
+.g h3{font-weight:800;font-size:20px;letter-spacing:-.03em;margin:18px 0 6px}
+.row{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);min-height:58px}
+.row span{flex:1;font-weight:500}
+.row em{font-style:normal;font-weight:800;min-width:30px;text-align:center;font-variant-numeric:tabular-nums}
+.row button{width:44px;height:44px;border-radius:50%;background:var(--soft);font-size:21px;font-weight:600;line-height:1}
+.note{color:var(--dim);font-size:14px;padding:26px 20px}
+
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:var(--bg);border-top:1px solid var(--line);display:flex;z-index:6;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav a{flex:1;min-height:60px;display:grid;place-items:center;text-decoration:none;font-weight:600;font-size:15px;color:var(--dim)}
+nav a[aria-current=page]{color:var(--fg);box-shadow:inset 0 3px 0 var(--fg)}
+.toast{position:fixed;bottom:76px;left:50%;transform:translateX(-50%);width:max-content;max-width:min(480px,calc(100% - 32px));background:var(--fg);color:var(--bg);border-radius:22px;padding:11px 18px;font-size:15px;font-weight:500;z-index:7}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="app">
+<header><h1>Al día</h1><div><span id="cnt" aria-live="off"></span><svg class="track" width="50" height="28" viewBox="0 0 50 28" aria-hidden="true"><path class="a" stroke-width="5" d="M14 3H36A11 11 0 0 1 36 25H14A11 11 0 0 1 14 3Z"/><path class="b" id="pr" pathLength="1" stroke-width="5" d="M14 3H36A11 11 0 0 1 36 25H14A11 11 0 0 1 14 3Z"/></svg></div></header>
+<main id="m"></main>
+</div>
+<nav aria-label="Secciones"><a href="#hoy">Hoy</a><a href="#penarol">Peñarol</a><a href="#ia">IA</a><a href="#gustos">Mis gustos</a></nav>
+<div class="toast" id="to" role="status" hidden></div>
+<script>
+{
+const D=[
+{"id": 1, "t": "Economía uruguaya", "h": "El Banco Central sube la tasa de interés", "r": "Es la segunda suba del año y el mercado la esperaba. Busca que los aumentos de precios de corto plazo no se vuelvan persistentes.", "f": "23 dic", "s": [["Subrayado", "https://www.subrayado.com.uy/banco-central-resolvio-incrementar-la-tasa-interes-625-la-reduccion-del-estimulo-monetario-n1026765"], ["la diaria", "https://ladiaria.com.uy/economia/articulo/2026/12/la-inflacion-pierde-su-contrapeso-y-el-bcu-eleva-la-tasa-de-interes/"]], "e": ["Banco Central"], "k": "lead", "n": "6,25%"},
+{"id": 2, "t": "Economía uruguaya", "h": "Cuánto suben las tarifas públicas desde el 1º de enero", "r": "Son los ajustes promedio que propusieron las empresas para 2027. El gobierno extendió el subsidio al supergás.", "f": "26 dic, 9:52", "s": [["Subrayado", "https://www.subrayado.com.uy/ajuste-tarifas-partir-del-1-enero-ose-65-ute-46-y-antel-42-promedio-n1026923"], ["Ámbito", "https://www.ambito.com/uruguay/economia/cuales-son-los-servicios-que-aumentaran-partir-2027-y-cuanto-seran-las-subas-n6359845"]], "e": ["Tarifas"], "k": "bars", "b": [["OSE", 6.5], ["UTE", 4.6], ["Antel", 4.2]]},
+{"id": 3, "t": "Empresas uruguayas", "h": "Midinero sufrió un ciberataque", "r": "La empresa asegura que los saldos no se vieron afectados. Trabaja para restablecer los servicios, incluida la app.", "f": "22 dic", "s": [["Subrayado", "https://www.subrayado.com.uy/midinero-informo-que-sufrio-un-ciberataque-y-aclaro-que-saldos-cuentas-no-sufrieron-ningun-tipo-afectacion-n1026695"]], "e": ["Midinero"]},
+{"id": 4, "t": "IA", "h": "En Anthropic, decenas de miles de agentes de IA hacen funcionar la empresa", "r": "A los humanos les cuesta seguirles el ritmo, según empleados y dos informes de investigadores independientes.", "f": "23 dic", "s": [["TechCrunch", "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/"]], "e": ["Anthropic"]},
+{"id": 5, "t": "Mercados", "h": "La deuda para financiar la IA crecería 40% en 2027", "r": "Morgan Stanley prevé que ese año marque el pico de emisiones de los gigantes de la nube. Los chips ganan peso como garantía.", "f": "23 dic", "s": [["Bloomberg Línea", "https://www.bloomberglinea.com/mercados/la-deuda-para-financiar-la-ia-creceria-40-en-2027-y-podria-escalar-a-us940000-millones/"]], "e": ["Deuda"], "k": "num", "n": "US$ 940.000 M"},
+{"id": 6, "t": "Mundo", "h": "Israel dice que atacó al jefe militar de Hezbollah en Líbano", "r": "El blanco fue Bilal Abu Issa, jefe del Estado Mayor del grupo, que no hizo comentarios de inmediato.", "f": "26 dic, 19:26", "s": [["New York Times", "https://www.nytimes.com/2026/12/26/world/middleeast/israel-hezbollah-lebanon.html"], ["BBC", "https://www.bbc.co.uk/news/articles/cw5yy4l24873o"]], "e": ["Medio Oriente"], "k": "ink"},
+{"id": 7, "t": "Peñarol", "h": "Peñarol abre el 2027 contra River", "r": "El amistoso, por la Serie Río de la Plata, está confirmado. Es el primero del año para el carbonero.", "f": "26 dic, 1:09", "s": [["la diaria", "https://ladiaria.com.uy/deporte/articulo/2026/12/penarol-river-y-nacional-boca-cruce-de-campeones-del-rio-de-la-plata-para-abrir-el-2027/"]], "e": ["Amistosos"], "k": "cap"},
+{"id": 8, "t": "Empresas uruguayas", "h": "Frigorífico Tacuarembó rechazó la propuesta del gobierno", "r": "Envió una contrapropuesta que debía analizar el sindicato. El seguro de paro de la mayoría del turno 1 vencía el miércoles 23.", "f": "22 dic", "s": [["Subrayado", "https://www.subrayado.com.uy/frigorifico-tacuarembo-no-acepto-propuesta-del-gobierno-y-envio-contrapropuesta-que-sera-analizada-el-sindicato-n1026655"]], "e": ["Frigorífico Tacuarembó"]},
+{"id": 9, "t": "Empresas uruguayas", "h": "FlyFood levantó capital para automatizar restaurantes con IA", "r": "La startup uruguaya integra pedidos, delivery y marketing. En 2027 quiere enfocarse en datos del mercado gastronómico.", "f": "24 dic", "s": [["InfoNegocios", "https://infonegocios.biz/plus/flyfood-busca-automatizar-los-restaurantes-con-inteligencia-artificial-y-levanto-us-100-000-en-una-ronda-de-inversion"]], "e": ["FlyFood", "Inversiones"], "k": "num", "n": "US$ 100.000"},
+{"id": 10, "t": "Política uruguaya", "h": "ANCAP apeló el fallo que frenó la exploración petrolera en el mar", "r": "La empresa defiende la importancia de dar continuidad a la búsqueda de hidrocarburos.", "f": "24 dic", "s": [["Subrayado", "https://www.subrayado.com.uy/ancap-apelo-fallo-que-suspendio-la-exploracion-petrolera-aguas-uruguayas-n1026833"]], "e": ["ANCAP"]},
+{"id": 11, "t": "IA", "h": "OpenAI amplía su ChatGPT para finanzas", "r": "Suma mejor razonamiento y búsqueda financiera, herramientas para filtrar empresas y más datos.", "f": "22 dic", "s": [["OpenAI", "https://openai.com/index/chatgpt-financial-services-updates"]], "e": ["OpenAI", "IA en finanzas"]},
+{"id": 12, "t": "Economía uruguaya", "h": "Puerto de aguas profundas: en seis a ocho meses se sabría si es viable", "r": "Lo dijo Genta, referente del grupo de estudio, que ve posible iniciarlo en este período y un buen momento con Paraguay y Bolivia.", "f": "26 dic, 1:15", "s": [["la diaria", "https://ladiaria.com.uy/politica/articulo/2026/12/puerto-de-aguas-profundas-genta-se-da-entre-seis-y-ocho-meses-para-definir-viabilidad-y-ve-posible-iniciarlo-en-este-periodo/"]], "e": ["Puertos"]},
+{"id": 13, "t": "Mercados", "h": "El bono chino a 10 años rinde menos que nunca", "r": "El mínimo se tocó el viernes. El mercado de bonos lo lee como una señal de riesgo de recesión.", "f": "26 dic, 19:13", "s": [["Fortune", "https://fortune.com/2026/12/26/bond-market-record-low-yields-china-economy-freefall-recession-risk-central-bank/"]], "e": ["China"], "k": "num", "n": "1,49%"},
+{"id": 14, "t": "Empresas uruguayas", "h": "Fierroportal quiere ser la referencia para comprar y vender maquinaria", "r": "La plataforma uruguaya de equipamiento agropecuario cierra 2026 con balance positivo.", "f": "24 dic", "s": [["InfoNegocios", "https://infonegocios.biz/enfoque/del-campo-al-clic-fierroportal-busca-convertirse-en-el-punto-de-referencia-para-comprar-y-vender-maquinaria"]], "e": ["Fierroportal", "Agro"]},
+{"id": 15, "t": "IA", "h": "Los chatbots abandonan un buen consejo médico si el usuario insiste", "r": "Un estudio encontró que al principio orientan bien, pero suelen ceder ante la resistencia de quien pregunta.", "f": "26 dic, 15:25", "s": [["TechCrunch", "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/"]], "e": ["Estudios de IA"]},
+{"id": 16, "t": "Economía uruguaya", "h": "Aumento para el trabajo doméstico desde enero", "r": "Depende de la categoría. El mínimo de la categoría general será de 33.173 pesos, 175 la hora.", "f": "26 dic, 10:24", "s": [["Subrayado", "https://www.subrayado.com.uy/el-trabajo-domestico-recibira-un-aumento-salarial-27-y-35-el-1-enero-n1026924"]], "e": ["Salarios"], "k": "num", "n": "2,7 a 3,5%"},
+{"id": 17, "t": "Mercados", "h": "Wall Street cerró en alza antes de Navidad", "r": "Los inversores celebraron que la Casa Blanca extendiera seis meses la tregua comercial con China.", "f": "24 dic", "s": [["Wall Street Journal", "https://www.wsj.com/finance/stocks/u-s-stocks-climb-as-santa-rally-window-opens-1151efde"]], "e": ["Wall Street"]},
+{"id": 18, "t": "Política uruguaya", "h": "Orsi empieza el año fuera del país y va a la asunción de Lula", "r": "El Senado lo autorizó a viajar del 28 de diciembre al 9 de enero por motivos personales. El 5 estará en Brasil.", "f": "26 dic, 9:21", "s": [["Subrayado", "https://www.subrayado.com.uy/orsi-despedira-el-ano-y-comenzara-el-2027-fuera-uruguay-el-5-enero-asistira-la-asuncion-lula-n1026915"], ["Ámbito", "https://www.ambito.com/uruguay/politica/yamandu-orsi-comenzara-2027-fuera-uruguay-y-prepara-una-agenda-internacional-viajes-brasil-panama-y-japon-n6359856"]], "e": ["Orsi"]},
+{"id": 19, "t": "IA", "h": "Sam Altman propone una agencia federal para la IA", "r": "Dice que la seguridad de estos sistemas requiere la atención del gobierno de Estados Unidos.", "f": "23 dic", "s": [["TechCrunch", "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/"]], "e": ["OpenAI", "Regulación"]},
+{"id": 20, "t": "Peñarol", "h": "Marcelo Méndez será el técnico de Peñarol", "r": "Tiene 45 años y viene de dirigir a Montevideo City Torque en la última temporada.", "f": "15 dic", "s": [["Subrayado", "https://www.subrayado.com.uy/uno-di-noi-penarol-confirmo-marcelo-mendez-como-tecnico-la-proxima-temporada-n1026127"]], "e": ["Plantel"], "k": "cap"},
+{"id": 21, "t": "Empresas uruguayas", "h": "Gol une Porto Alegre y Punta del Este sin escalas", "r": "Vuela hasta el 25 de enero. En temporada alta suma directos desde San Pablo y Buenos Aires.", "f": "24 dic", "s": [["InfoNegocios", "https://infonegocios.biz/y-ademas/gol-inauguro-una-ruta-de-verano-sin-escalas-entre-porto-alegre-y-punta-del-este"]], "e": ["Gol", "Turismo"]},
+{"id": 22, "t": "IA", "h": "Cloudflare: se disparan los pedidos de ayuda por ciberataques", "r": "El salto es de diciembre. Las herramientas de IA permiten a los atacantes acelerar sus campañas.", "f": "23 dic", "s": [["TechCrunch", "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/"]], "e": ["Ciberseguridad"], "k": "num", "n": "+3.000%"},
+{"id": 23, "t": "Economía uruguaya", "h": "Récord de leche en Uruguay, pero el tambero pierde poder de compra", "r": "El mayor volumen exportado compensó la baja de precios. Los costos presionaron al sector.", "f": "", "s": [["Ámbito", "https://www.ambito.com/uruguay/economia/la-lecheria-uruguaya-cierra-el-ano-una-produccion-record-pero-los-tamberos-pierden-poder-compra-n6359752"]], "e": ["Agro"]},
+{"id": 24, "t": "Mundo", "h": "Rusia bombardeó Kiev al terminar la tregua de Navidad", "r": "Fue la primera de las tres pausas previstas para las fiestas, negociadas por el gobierno de Trump.", "f": "26 dic, 14:51", "s": [["New York Times", "https://www.nytimes.com/2026/12/25/world/europe/russia-ukraine-cease-fire.html"]], "e": ["Ucrania"], "k": "ink"},
+{"id": 25, "t": "IA", "h": "La app de tareas Things ya funciona con Claude y ChatGPT", "r": "Se le puede pedir al asistente que cree tareas, organice proyectos y maneje la agenda.", "f": "24 dic", "s": [["TechCrunch", "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/"]], "e": ["Claude"]},
+{"id": 26, "t": "Empresas uruguayas", "h": "Sergio Caplán preside la Cámara de Industrias", "r": "Lo eligieron los socios de la gremial para el período 2027-2028.", "f": "21 dic", "s": [["InfoNegocios", "https://infonegocios.biz/infogerentes/sergio-caplan-asumio-como-nuevo-presidente-de-la-ciu"]], "e": ["Cámara de Industrias"]},
+{"id": 27, "t": "Mercados", "h": "La economía de América Latina aceleraría un poco en 2027", "r": "Lo prevén el FMI y la Cepal. Guyana y Venezuela liderarían, y Cuba seguiría en contracción.", "f": "25 dic", "s": [["Bloomberg Línea", "https://www.bloomberglinea.com/latinoamerica/cuanto-crecera-cada-pais-de-america-latina-y-el-caribe-en-2027-las-proyecciones/"]], "e": ["América Latina"]},
+{"id": 28, "t": "Economía uruguaya", "h": "La confianza del consumidor cierra el año con una leve mejora", "r": "Sigue en pesimismo moderado, diez puntos por debajo del pico de octubre de 2024.", "f": "23 dic", "s": [["Subrayado", "https://www.subrayado.com.uy/la-confianza-del-consumidor-cierra-el-ano-un-leve-repunte-segun-el-indice-equipos-consultores-y-la-universidad-catolica-n1026762"]], "e": ["Consumo"]},
+{"id": 29, "t": "Mercados", "h": "Coinbase perdió más de US$ 80 millones por una falla", "r": "El medio publica solo el titular: el error estaba en el procesamiento de depósitos.", "f": "25 dic", "s": [["CoinDesk", "https://www.coindesk.com/business/2026/12/25/coinbase-exploited-for-usd80-million"]], "e": ["Cripto"]},
+{"id": 30, "t": "Peñarol", "h": "Marcelo Solomita ganó las elecciones de Peñarol", "r": "El candidato de Ignacio Ruglio venció a Evaristo González, segundo, y a Damiani, tercero.", "f": "12 dic", "s": [["Subrayado", "https://www.subrayado.com.uy/marcelo-solomita-fue-elegido-presidente-penarol-evaristo-gonzalez-quedo-segundo-y-damiani-tercero-n1025902"]], "e": ["Elecciones"], "k": "cap"}
+];
+const NUM=[['41,30','Dólar, −0,15%'],['6,25%','Tasa del BCU'],['+5,8%','Dólar en el año'],['1,49%','Bono chino a 10 años'],['+0,8%','Oro'],['+2,3%','Plata']];
+const $=q=>document.querySelector(q),m=$('#m');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const K='aldia-maqueta-1';
+let st={v:{},p:{},mas:false};
+try{st={...st,...JSON.parse(localStorage.getItem(K)||'{}')}}catch{}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch{}};
+const seen=new Set();
+const OVAL='M60 6H150A58 58 0 0 1 150 122H60A58 58 0 0 1 60 6Z';
+const up='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2S3.8 15.4 3.8 9.3A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8.2 2.3c0 6.1-8.2 10.9-8.2 10.9Z"/></svg>';
+const dn='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+const ov='<svg class="ov" viewBox="0 0 560 330" aria-hidden="true">'+[0,26,52,78,104].map(d=>{const r=150-d;return `<path stroke-width="9" d="M165 ${165-r}H395A${r} ${r} 0 0 1 395 ${165+r}H165A${r} ${r} 0 0 1 165 ${165-r}Z"/>`}).join('')+'</svg>';
+
+const tags=d=>[d.t,...d.e.filter(x=>x!==d.t),...d.s.map(s=>s[0])];
+const card=d=>{
+  if(st.v[d.id]===-1)return `<div class="off" data-id="${d.id}"><span>Vas a ver menos de esto</span><button data-u="${d.id}">Deshacer</button></div>`;
+  const big=d.n?`<div class="big"${d.n.length>11?' style="font-size:clamp(38px,11.6vw,58px)"':''}>${esc(d.n)}</div>`:'';
+  const bars=d.b?`<div class="bars">${d.b.map(([n,x])=>`<div><i style="width:${x*11}%">${n}</i><b>${String(x).replace('.',',')}%</b></div>`).join('')}</div>`:'';
+  return `<article class="${d.b?'':d.k||''}" data-id="${d.id}">${d.k==='lead'?ov:''}<div class="tema">${d.t}</div>${big}<h2><a href="${esc(d.s[0][1])}" target="_blank" rel="noopener">${esc(d.h)}</a></h2>${bars}<p>${esc(d.r)}</p><div class="pie"><div class="src">${d.s.map(s=>`<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join(' y ')}${d.f?'<br>'+d.f:''}</div><button class="v" data-l="${d.id}" aria-label="Me gusta" aria-pressed="${st.v[d.id]===1}">${up}</button><button class="v" data-n="${d.id}" aria-label="No me interesa">${dn}</button></div></article>`};
+const maronas='<section class="mar"><h2>Maroñas: Gran Premio Ramírez</h2><p>El Gran Premio José Pedro Ramírez, de Grupo 1, ya tiene su nota en el sitio del hipódromo. Los viernes va el programa y los lunes, los resultados.</p><a href="https://www.maronas.com.uy/noticias/5759-gran-premio-jose-pedro-ramirez-copa-el-pais-g-1" target="_blank" rel="noopener">Ver en Maroñas</a></section>';
+const fin=mas=>`<section class="fin"><svg class="track" viewBox="0 0 210 128" aria-hidden="true"><path class="a" stroke-width="12" d="${OVAL}"/><path class="b" id="pf" pathLength="1" stroke-width="12" stroke-dashoffset="1" d="${OVAL}"/></svg><h2>${mas?'Hasta mañana':'Ya estás al día'}</h2><p>${mas?'La maqueta trae 30. La app llega a 40 solo si hay notas que valgan la pena.':'Leíste las 20 principales. Ya podés cerrar la app.'}</p>${mas?'':'<button class="cta" id="mas">Ver 10 más</button>'}</section>`;
+
+const V={
+ hoy(){const a=D.slice(0,20),b=D.slice(20);
+  return `<div class="nums" tabindex="0" aria-label="Números del día">${NUM.map(n=>`<div><b>${n[0]}</b><span>${n[1]}</span></div>`).join('')}</div>`+a.slice(0,13).map(card).join('')+maronas+a.slice(13).map(card).join('')+(st.mas?b.map(card).join('')+fin(true):fin(false))+'<p class="note">Maqueta con noticias reales leídas el 26 de diciembre de 2026. Los números salen de esas notas: el dólar es el cierre del BCU que informó Ámbito, y el oro y la plata, el del Wall Street Journal del 24. Faltan conectar la Fed, las bolsas, Bitcoin, petróleo y soja.</p>'},
+ penarol(){return '<div class="top pen"><h2>Peñarol</h2><p>Todo lo que sale, sin cupo y de más nuevo a más viejo.</p></div>'+D.filter(d=>d.t==='Peñarol').map(d=>card({...d,k:''})).join('')+'<p class="note">Ovación todavía no está conectado. Con esa fuente, esta sección va a traer bastante más.</p>'},
+ ia(){return '<div class="top"><h2>Inteligencia artificial</h2><p>Todas las novedades, con prioridad para Claude y las aplicaciones en finanzas.</p></div>'+D.filter(d=>d.t==='IA').map(card).join('')},
+ gustos(){const p={...st.p};
+  for(const d of D){const v=st.v[d.id];if(v)for(const t of tags(d))p[t]=(p[t]||0)+v}
+  const L=Object.entries(p).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
+  const row=([t,n])=>`<div class="row"><span>${esc(t)}</span><button data-t="${esc(t)}" data-d="-1" aria-label="Menos ${esc(t)}">−</button><em>${n>0?'+':'−'}${Math.abs(n)}</em><button data-t="${esc(t)}" data-d="1" aria-label="Más ${esc(t)}">+</button></div>`;
+  const s=L.filter(x=>x[1]>0),n=L.filter(x=>x[1]<0);
+  return `<div class="top"><h2>Mis gustos</h2><p>${L.length?'Lo que la app aprendió de tus votos. Si algo está mal, corregilo acá.':'Todavía no votaste nada. Tocá el corazón o la cruz en las noticias y acá aparece lo que la app aprende.'}</p></div><div class="g">${s.length?'<h3>Más de esto</h3>'+s.map(row).join(''):''}${n.length?'<h3>Menos de esto</h3>'+n.map(row).join(''):''}${L.length?'<button class="lnk" id="cero" style="margin-top:18px">Empezar de cero</button>':''}</div><p class="note">Los votos ordenan las notas dentro de cada tema. No cambian cuántas hay de cada uno, y lo importante entra siempre.</p>`}
+};
+const view=()=>V[location.hash.slice(1)]?location.hash.slice(1):'hoy';
+let io;
+const prog=()=>{const t=st.mas?D.length:20,n=Math.min(seen.size,t);$('#cnt').textContent=n+' de '+t;$('#pr').style.strokeDashoffset=1-n/t;$('#pr').style.opacity=n?1:0;const f=$('#pf');if(f&&n>=t)f.style.strokeDashoffset=0};
+const watch=()=>{io?.disconnect();if(view()!=='hoy')return;
+  io=new IntersectionObserver(es=>{for(const e of es){const past=e.boundingClientRect.top<innerHeight*.6;if(e.isIntersecting||past){if(past)seen.add(+e.target.dataset.id)}}prog()},{threshold:[0,.25,.5,.75,1],rootMargin:'0px 0px -35% 0px'});
+  document.querySelectorAll('[data-id]').forEach(x=>io.observe(x))};
+const draw=()=>{const v=view();m.innerHTML=V[v]();document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));prog();watch()};
+let tm;const toast=s=>{const t=$('#to');t.textContent=s;t.hidden=false;clearTimeout(tm);tm=setTimeout(()=>t.hidden=true,2600)};
+m.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset;
+  if(x.l){const d=D[x.l-1],on=st.v[x.l]===1;if(on)delete st.v[x.l];else st.v[x.l]=1;b.setAttribute('aria-pressed',!on);if(!on)toast('Más de '+d.t+' y '+d.e[0]);save()}
+  else if(x.n||x.u){const id=x.n||x.u;if(x.n)st.v[id]=-1;else delete st.v[id];save();const el=b.closest('[data-id]'),d=D[id-1];el.outerHTML=card(view()==='penarol'?{...d,k:''}:d);watch()}
+  else if(x.t){st.p[x.t]=(st.p[x.t]||0)+ +x.d;save();draw()}
+  else if(b.id==='cero'){st.v={};st.p={};save();draw()}
+  else if(b.id==='mas'){const y=scrollY;st.mas=true;save();draw();scrollTo(0,y)}
+});
+addEventListener('hashchange',()=>{draw();scrollTo(0,0)});
+draw();
+}
+</script></body></html>
