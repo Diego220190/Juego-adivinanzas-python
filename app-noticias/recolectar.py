@@ -1,6 +1,6 @@
 """Junta las notas recientes de los medios de recolector.json.
 
-Uso: python recolectar.py --horas 48 --ya-publicadas urls.txt --salida trabajo
+Uso: python recolectar.py --horas 48 --ya-publicadas ediciones.jsonl --salida trabajo
 
 Deja trabajo/notas.json (todo) y trabajo/notas.txt (una línea por nota, para leer).
 Los medios que fallan quedan en "fallas": la app los muestra, no se reemplazan.
@@ -98,7 +98,7 @@ def main():
     cfg = json.loads((aqui / "recolector.json").read_text(encoding="utf-8"))
     vistas = set()
     if args.ya_publicadas:
-        vistas = {limpiar(u) for u in args.ya_publicadas.read_text().split()}
+        vistas = {limpiar(u) for u in re.findall(r'https://[^"\\\s]+', args.ya_publicadas.read_text())}
     desde = time.time() - args.horas * 3600
 
     def tarea(x):
